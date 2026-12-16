@@ -140,14 +140,20 @@ PRODUCT_PACKAGES += \
 # Lineage packages
 ifeq ($(PRODUCT_IS_ATV),)
 PRODUCT_PACKAGES += \
-    ExactCalculator \
+    ExactCalculator
+ifneq ($(ORION_GAPPS),true)
+PRODUCT_PACKAGES += \
     Jelly
+endif
 endif
 
 ifeq ($(PRODUCT_IS_AUTOMOTIVE),)
 PRODUCT_PACKAGES += \
-    LineageParts \
+    LineageParts
+ifneq ($(ORION_GAPPS),true)
+PRODUCT_PACKAGES += \
     LineageSetupWizard
+endif
 endif
 
 PRODUCT_PACKAGES += \
