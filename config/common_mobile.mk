@@ -21,6 +21,7 @@ PRODUCT_PACKAGES += \
     Glimpse \
     LatinIME
 
+ifneq ($(ORION_GAPPS),true)
 ifeq ($(PRODUCT_TYPE), go)
 PRODUCT_PACKAGES += \
     Launcher3QuickStepGo
@@ -37,6 +38,7 @@ endif
 
 PRODUCT_PACKAGES += \
     Launcher3Overlay
+endif
 
 # Charger
 PRODUCT_PACKAGES += \

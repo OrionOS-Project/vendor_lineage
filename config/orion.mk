@@ -33,10 +33,12 @@ PRODUCT_PRODUCT_PROPERTIES += \
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     dalvik.vm.dex2oat64.enabled=true
 
-# GApps (PixelOS-AOSP vendor_pixel_gms-17)
+# GApps & Pixel Launcher (PixelOS-AOSP seventeen)
 ifeq ($(ORION_GAPPS),true)
+    WITH_GMS := true
     DONT_DEXPREOPT_PREBUILTS := true
     RELAX_USES_LIBRARY_CHECK := true
 
     $(call inherit-product-if-exists, vendor/pixel/gms/products/gms.mk)
+    $(call inherit-product-if-exists, vendor/pixel/launcher/products/launcher.mk)
 endif
